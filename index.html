@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job application Tracker</title>
+    <!-- tailwind + daisyUi -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      * {
+        font-family: "Outfit", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-base-200 p-5">
+    <header class="border-b-2 container mx-auto border-gray-300">
+      <!-- Header -->
+      <h1 class="text-4xl font-bold mb-8 text-neutral/90">
+        Job Application Tracker
+      </h1>
+
+      <!-- Summary Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        <div class="card bg-base-100 shadow">
+          <div class="card-body">
+            <h2 class="text-neutral/90 font-bold text-xl">Total Jobs</h2>
+            <p id="total-count" class="text-3xl font-bold">0</p>
+          </div>
+        </div>
+
+        <div class="card bg-base-100 shadow">
+          <div class="card-body">
+            <h2 class="text-neutral/90 font-bold text-xl">Interview</h2>
+            <p id="interview-count" class="text-3xl font-bold text-success">
+              0
+            </p>
+          </div>
+        </div>
+
+        <div class="card bg-base-100 shadow">
+          <div class="card-body">
+            <h2 class="text-neutral/90 font-bold text-xl">Rejected</h2>
+            <p id="rejected-count" class="text-3xl font-bold text-error">0</p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="container mx-auto">
+      <div class="flex justify-between mt-5">
+        <h2 class="text-xl font-bold text-neutral/90">Available Jobs</h2>
+        <div class="flex">
+          <p class="text-neutral/50"><span id="available-jobs">0</span>Jobs</p>
+        </div>
+      </div>
+      <!-- Filter Buttons -->
+
+      <div class="mt-5 flex gap-3">
+        <button onclick="switchBtn('all')" id="btn-all" class="btn">All</button>
+
+        <button onclick="switchBtn('interview')" id="btn-interview" class="btn">
+          Interview
+        </button>
+
+        <button onclick="switchBtn('rejected')" id="btn-rejected" class="btn">
+          Rejected
+        </button>
+      </div>
+      <!-- jobs card container -->
+      <section id="all-container">
+        <div class="jobs-container mt-7 hidden" id="all-cards-section">
+          <div
+            class="job-card card bg-base-100 shadow"
+            data-status="not-applied"
+          >
+            <div class="card-body">
+              <div class="flex justify-between">
+                <div>
+                  <h2 class="font-bold text-xl text-neutral/90">OpenSesame</h2>
+
+                  <p class="text-neutral/70 text-lg">
+                    Associate Software Engineer
+                  </p>
+                </div>
+
+                <button class="delete-btn btn btn-soft btn-circle btn-sm delete ">
+                  <span><i class="fa-regular fa-trash-can delete"></i></span>
+                </button>
+              </div>
+
+              <p class="text-neutral/50">
+                Remote • Full-time • $130,000 - $175,000/monthly
+              </p>
+              <p class="text-neutral/50">
+                AI-powered learning platform development, software engineering
+                and feature implementation.
+              </p>
+              <div>
+                <span class="status-badge badge badge-primary">
+                  NOT APPLIED
+                </span>
+              </div>
+
+              <div class="flex gap-3">
+                <button class="mark-interview btn btn-success btn-outline">
+                  Interview
+                </button>
+
+                <button class="mark-rejected btn btn-error btn-outline">
+                  Rejected
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="job-card card bg-base-100 shadow mt-5"
+            data-status="not-applied"
+          >
+            <div class="card-body">
+              <div class="flex justify-between">
+                <div>
+                  <h2 class="font-bold text-xl text-neutral/90">Samsung</h2>
+
+                  <p class="text-neutral/70 text-lg">Frontend Developer</p>
+                </div>
+
+                <button class="delete-btn btn btn-soft btn-circle btn-sm delete">
+                  <span><i class="fa-regular fa-trash-can delete "></i></span>
+                </button>
+              </div>
+
+              <p class="text-neutral/50">
+                Dhaka, Bangladesh • Full-time • ৳70,000/monthly
+              </p>
+              <p class="text-neutral/50">
+                Build and maintain web applications for Samsung services.
+              </p>
+              <div>
+                <span class="status-badge badge badge-primary">
+                  NOT APPLIED
+                </span>
+              </div>
+
+              <div class="flex gap-3">
+                <button class="mark-interview btn btn-success btn-outline">
+                  Interview
+                </button>
+
+                <button class="mark-rejected btn btn-error btn-outline">
+                  Rejected
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="job-card card bg-base-100 shadow mt-5"
+            data-status="not-applied"
+          >
+            <div class="card-body">
+              <div class="flex justify-between">
+                <div>
+                  <h2 class="font-bold text-xl text-neutral/90">Apple</h2>
+
+                  <p class="text-neutral/70 text-lg">Software Engineer</p>
+                </div>
+
+                <button class="delete-btn btn btn-soft btn-circle btn-sm delete">
+                  <span><i class="fa-regular fa-trash-can delete"></i></span>
+                </button>
+              </div>
+
+              <p class="text-neutral/50">
+                Remote • Full-time • $130,000 - $175,000/monthly
+              </p>
+              <p class="text-neutral/50">
+                Develop and improve software products and services.
+              </p>
+              <div>
+                <span class="status-badge badge badge-primary">
+                  NOT APPLIED
+                </span>
+              </div>
+
+              <div class="flex gap-3">
+                <button class="mark-interview btn btn-success btn-outline">
+                  Interview
+                </button>
+
+                <button class="mark-rejected btn btn-error btn-outline">
+                  Rejected
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="job-card card bg-base-100 shadow mt-5"
+            data-status="not-applied"
+          >
+            <div class="card-body">
+              <div class="flex justify-between">
+                <div>
+                  <h2 class="font-bold text-xl text-neutral/90">Xiaomi</h2>
+
+                  <p class="text-neutral/70 text-lg">React Developer</p>
+                </div>
+
+                <button class="delete-btn btn btn-soft btn-circle btn-sm delete">
+                  <span><i class="fa-regular fa-trash-can delete"></i></span>
+                </button>
+              </div>
+
+              <p class="text-neutral/50">
+                Remote • Full-time • $1300 - $1750/monthly
+              </p>
+              <p class="text-neutral/50">
+                Create responsive user interfaces using React.js.
+              </p>
+              <div>
+                <span class="status-badge badge badge-primary">
+                  NOT APPLIED
+                </span>
+              </div>
+
+              <div class="flex gap-3">
+                <button class="mark-interview btn btn-success btn-outline">
+                  Interview
+                </button>
+
+                <button class="mark-rejected btn btn-error btn-outline">
+                  Rejected
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="job-card card bg-base-100 shadow mt-5"
+            data-status="not-applied"
+          >
+            <div class="card-body">
+              <div class="flex justify-between">
+                <div>
+                  <h2 class="font-bold text-xl text-neutral/90">OPPO</h2>
+
+                  <p class="text-neutral/70 text-lg">UI/UX Designer</p>
+                </div>
+
+                <button class="delete-btn btn btn-soft btn-circle btn-sm delete">
+                  <span><i class="fa-regular fa-trash-can delete"></i></span>
+                </button>
+              </div>
+
+              <p class="text-neutral/50">
+                Remote • Full-time • $1000 - $1300/monthly
+              </p>
+              <p class="text-neutral/50">
+                Design mobile and web user experiences.
+              </p>
+              <div>
+                <span class="status-badge badge badge-primary">
+                  NOT APPLIED
+                </span>
+              </div>
+
+              <div class="flex gap-3">
+                <button class="mark-interview btn btn-success btn-outline">
+                  Interview
+                </button>
+
+                <button class="mark-rejected btn btn-error btn-outline">
+                  Rejected
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="job-card card bg-base-100 shadow mt-5"
+            data-status="not-applied"
+          >
+            <div class="card-body">
+              <div class="flex justify-between">
+                <div>
+                  <h2 class="font-bold text-xl text-neutral/90">OnePlus</h2>
+
+                  <p class="text-neutral/70 text-lg">Full Stack developer</p>
+                </div>
+
+                <button class="delete-btn btn btn-soft btn-circle btn-sm delete">
+                  <span><i class="fa-regular fa-trash-can delete"></i></span>
+                </button>
+              </div>
+
+              <p class="text-neutral/50">
+                Remote • Full-time • $1300 - $1700/monthly
+              </p>
+              <p class="text-neutral/50">
+                Work on frontend and backend systems.
+              </p>
+              <div>
+                <span class="status-badge badge badge-primary">
+                  NOT APPLIED
+                </span>
+              </div>
+
+              <div class="flex gap-3">
+                <button class="mark-interview btn btn-success btn-outline">
+                  Interview
+                </button>
+
+                <button class="mark-rejected btn btn-error btn-outline">
+                  Rejected
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="job-card card bg-base-100 shadow mt-5"
+            data-status="not-applied"
+          >
+            <div class="card-body">
+              <div class="flex justify-between">
+                <div>
+                  <h2 class="font-bold text-xl text-neutral/90">
+                    Google (Pixel Team)
+                  </h2>
+
+                  <p class="text-neutral/70 text-lg">Software Engineer</p>
+                </div>
+
+                <button class="delete-btn btn btn-soft btn-circle btn-sm delete">
+                  <span><i class="fa-regular fa-trash-can  delete"></i></span>
+                </button>
+              </div>
+
+              <p class="text-neutral/50">
+                Remote • Full-time • $13,000 - $17,500/monthly
+              </p>
+              <p class="text-neutral/50">
+                Develop scalable software solutions and cloud services.
+              </p>
+              <div>
+                <span class="status-badge badge badge-primary">
+                  NOT APPLIED
+                </span>
+              </div>
+
+              <div class="flex gap-3">
+                <button class="mark-interview btn btn-success btn-outline">
+                  Interview
+                </button>
+
+                <button class="mark-rejected btn btn-error btn-outline">
+                  Rejected
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="job-card card bg-base-100 shadow mt-5"
+            data-status="not-applied"
+          >
+            <div class="card-body">
+              <div class="flex justify-between">
+                <div>
+                  <h2 class="font-bold text-xl text-neutral/90">Vivo</h2>
+
+                  <p class="text-neutral/70 text-lg">JavaScript Developer</p>
+                </div>
+
+                <button class="delete-btn btn btn-soft btn-circle btn-sm delete">
+                  <span><i class="fa-regular fa-trash-can delete"></i></span>
+                </button>
+              </div>
+
+              <p class="text-neutral/50">
+                Remote • Full-time • $900 - $1000/monthly
+              </p>
+              <p class="text-neutral/50">
+                Develop interactive web applications and features.
+              </p>
+              <div>
+                <span class="status-badge badge badge-primary">
+                  NOT APPLIED
+                </span>
+              </div>
+
+              <div class="flex gap-3">
+                <button class="mark-interview btn btn-success btn-outline">
+                  Interview
+                </button>
+
+                <button class="mark-rejected btn btn-error btn-outline">
+                  Rejected
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="interview-section" class="hidden"></div>
+        <div id="reject-section" class="hidden"></div>
+      </section>
+    </section>
+    <!-- no jobs available section -->
+    <section id="no-jobs" class="no-jobs-available container mx-auto mt-5 hidden">
+      <div
+        class="no-jobs-card job-card card bg-base-100 shadow grid grid-cols-1 text-center p-15"
+      >
+        <span class=""><i class="fa-solid fa-file-excel text-8xl"></i></span>
+        <h2 class="text-xl font-bold text-neutral/90">No jobs available.</h2>
+        <p class="text-neutral/50">Check back soon for new job opportunities</p>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
